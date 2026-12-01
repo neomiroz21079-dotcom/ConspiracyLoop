@@ -145,7 +145,9 @@ var caps=[
 ];
 var v=document.getElementById('v'),cap=document.getElementById('cap'),count=document.getElementById('count');
 var cur=-1;
-function clipAt(t){var i=0;for(var k=1;k<17;k++){if(t>=(k*91-3)/24)i=k}return i}
+// the frame where each new image appears, measured in the video (24 frames per second)
+var cuts=[76,143,256,332,426,526,607,704,793,878,971,1067,1159,1247,1340,1427];
+function clipAt(t){var i=0;for(var k=0;k<16;k++){if(t>=cuts[k]/24-0.2)i=k+1}return i}
 function show(i){
   if(i===cur)return;cur=i;
   cap.classList.add('out');
