@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קונספירציה? או שמשהו באמת קרה שם..?</title>
+<meta name="description" content="לולאה של 17 תאוריות קונספירציה, מהבריאה ועד אלוהי ה AI">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0E0B0F;
+  --pearl:#F7EAEE;
+  --soft:#CDB9C0;
+  --rose:#E2A792;
+  --gold:#D8B25C;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--black);color:var(--pearl);font-family:Heebo,sans-serif;overflow:hidden}
+
+.stage{position:fixed;inset:0}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1.06);transition:opacity 1.6s var(--ease),transform 2.4s var(--ease)}
+body.in .stage video{opacity:1;transform:scale(1)}
+.shade{position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(120% 80% at 50% 40%,transparent 40%,rgba(14,11,15,.55) 100%),
+    linear-gradient(to top,rgba(14,11,15,.92) 0%,rgba(14,11,15,.55) 22%,transparent 48%)}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+
+.gate{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:var(--black);transition:opacity 1s var(--ease),visibility 1s}
+body.in .gate{opacity:0;visibility:hidden}
+.gate-inner{text-align:center}
+.enter{font:500 15px Heebo,sans-serif;letter-spacing:.18em;color:var(--pearl);padding:13px 34px;border-radius:999px;cursor:pointer;
+  background:linear-gradient(var(--black),var(--black)) padding-box,linear-gradient(160deg,rgba(247,234,238,.55),rgba(226,167,146,.15) 45%,rgba(226,167,146,.7)) border-box;
+  border:1px solid transparent;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.enter:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(226,167,146,.25)}
+.gate-note{margin-top:16px;font:300 12px Heebo,sans-serif;letter-spacing:.12em;color:var(--soft);opacity:.7}
+
+.top{position:fixed;top:0;right:0;left:0;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;padding:28px clamp(20px,4vw,56px)}
+.brand b{display:block;font:500 14px Heebo,sans-serif;letter-spacing:.14em}
+.brand span{display:block;font:400 12px Heebo,sans-serif;color:var(--soft);letter-spacing:.08em;margin-top:2px}
+.top{gap:16px}
+.count{white-space:nowrap;font:400 12px Heebo,sans-serif;letter-spacing:.2em;color:var(--soft);direction:ltr}
+.count i{font-style:normal;color:var(--pearl)}
+
+.bottom{position:fixed;bottom:0;right:0;left:0;z-index:3;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end;padding:0 clamp(20px,4vw,56px) clamp(24px,4.5vh,48px)}
+.tag{display:inline-block;padding:4px 14px;border-radius:999px;border:1px solid rgba(247,234,238,.28);background:rgba(14,11,15,.45);font:400 11px Heebo,sans-serif;letter-spacing:.2em;color:var(--soft);margin-bottom:14px}
+.place{font:300 13px Heebo,sans-serif;color:var(--soft);margin-bottom:10px}
+h1{white-space:nowrap;font-weight:900;font-size:clamp(24px,3.9vw,64px);line-height:.98;letter-spacing:-.035em;transform:skewX(-9deg);transform-origin:right bottom}
+h1 span{display:block;background:linear-gradient(100deg,#8f7f86 0%,var(--pearl) 38%,var(--rose) 68%,#9c7f75 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.bottom{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:22px}
+.side{max-width:none;width:auto}
+.btns{justify-content:center}
+h1{transform-origin:center bottom}
+.cap-wrap{min-height:2.2em;margin-bottom:18px;overflow:hidden}
+.cap{font:400 clamp(14px,1.6vw,19px) Heebo,sans-serif;white-space:nowrap;color:var(--pearl);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.cap em{font-style:normal;color:var(--rose);font-weight:500}
+.cap.out{opacity:0;transform:translateY(10px)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.pill{font:400 13px Heebo,sans-serif;letter-spacing:.12em;color:var(--pearl);padding:11px 24px;border-radius:999px;cursor:pointer;
+  background:rgba(14,11,15,.55);border:1px solid rgba(247,234,238,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:transform .5s var(--ease),border-color .5s var(--ease),background .5s var(--ease)}
+.pill:hover{transform:translateY(-2px);border-color:var(--rose);background:rgba(14,11,15,.75)}
+
+.top,.bottom{opacity:0;transform:translateY(14px);transition:opacity 1.2s var(--ease) .5s,transform 1.2s var(--ease) .5s}
+body.in .top,body.in .bottom{opacity:1;transform:none}
+
+@media (min-aspect-ratio:13/5){
+  :root{--gut:calc((100vw - 100vh * 16 / 9) / 2)}
+  .bottom{position:static;display:block;padding:0;transform:none}
+  body.in .bottom{transform:none}
+  .side,.head{position:fixed;right:0;width:var(--gut);padding:0 20px;text-align:center;z-index:3}
+  .side{top:50%;transform:translateY(-50%)}
+  .head{bottom:clamp(28px,7vh,64px)}
+  .cap{font-size:clamp(14px,calc(var(--gut) / 19),20px)}
+  h1{font-size:clamp(30px,calc(var(--gut) / 5.5),72px)}
+  .shade{background:radial-gradient(120% 80% at 50% 40%,transparent 40%,rgba(14,11,15,.45) 100%)}
+}
+@media (max-width:720px){
+  h1{font-size:clamp(22px,7.4vw,40px)}
+  .cap{font-size:clamp(13px,4.1vw,17px)}
+  .brand b{font-size:13px;letter-spacing:.03em;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+
+<div class="stage" aria-hidden="true">
+  <video id="v" src="%D7%90%D7%91%D7%99%D7%90%D7%9C%2C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9C%D7%95%D7%9C%D7%90%D7%AA%20%D7%A7%D7%95%D7%A0%D7%A1%D7%A4%D7%99%D7%A8%D7%A6%D7%99%D7%95%D7%AA/%D7%9C%D7%95%D7%9C%D7%90%D7%AA%20%D7%A7%D7%95%D7%A0%D7%A1%D7%A4%D7%99%D7%A8%D7%A6%D7%99%D7%95%D7%AA%2C%20%D7%A1%D7%A8%D7%98%D7%95%D7%9F%20%D7%9E%D7%9C%D7%90%20%D7%A2%D7%9D%20%D7%A1%D7%90%D7%95%D7%A0%D7%93.mp4" playsinline loop preload="auto"></video>
+  <div class="shade"></div>
+  <div class="grain"></div>
+</div>
+
+<div class="gate" id="gate">
+  <div class="gate-inner">
+    <button class="enter" id="enter" type="button">כניסה לתיק</button>
+    <p class="gate-note">עם סאונד</p>
+  </div>
+</div>
+
+<header class="top">
+  <div class="brand"><b>הם הנדסו אותנו או שאנחנו יצרנו אותם?</b><span>17 תיקים פתוחים</span></div>
+  <div class="count" id="count"><i>01</i> / 17</div>
+</header>
+
+<main class="bottom">
+  <div class="side">
+    <div class="cap-wrap"><p class="cap" id="cap" aria-live="polite"></p></div>
+    <div class="btns">
+      <button class="pill" id="play" type="button">השהיה</button>
+      <button class="pill" id="mute" type="button">השתקה</button>
+    </div>
+  </div>
+  <div class="head">
+    <span class="tag">תיק פתוח</span>
+    <h1><span>הידעתם?</span></h1>
+  </div>
+</main>
+
+<script>
+var caps=[
+  ["חווה ראשונה?","או לילית?"],
+  ["אטלנטיס, משל?","או זיכרון?"],
+  ["הספינקס, פסל?","או שומר?"],
+  ["ישו, בן האל?","או שליח סופיה?"],
+  ["המנורה, אבדה?","או מוסתרת?"],
+  ["המגפה, טבע?","או יד אדם?"],
+  ["ניוטון, מדען?","או נביא?"],
+  ["האדם, אבולוציה?","או ניסוי?"],
+  ["המרטש, מהרחוב?","או מהארמון?"],
+  ["לה פרינס, נעלם?","או הועלם?"],
+  ["טסלה, חלם?","או ידע?"],
+  ["אנטארקטיקה, קצה?","או חומה?"],
+  ["רוזוול, בלון?","או אורח?"],
+  ["השבב, מוצר?","או נשק?"],
+  ["זיכרונות, מחסור, מקרי?","או תוכנית?"],
+  ["הורמוז, בין עמים?","או עולמות?"],
+  ["AI, בראנו אותו?","או הוא אותנו?"]
+];
+var v=document.getElementById('v'),cap=document.getElementById('cap'),count=document.getElementById('count');
+var cur=-1;
+function clipAt(t){var i=0;for(var k=1;k<17;k++){if(t>=(k*91-3)/24)i=k}return i}
+function show(i){
+  if(i===cur)return;cur=i;
+  cap.classList.add('out');
+  setTimeout(function(){
+    cap.innerHTML=caps[i][0]+' <em>'+caps[i][1]+'</em>';
+    count.innerHTML='<i>'+String(i+1).padStart(2,'0')+'</i> / 17';
+    cap.classList.remove('out');
+  },cur===0&&!cap.textContent?0:300);
+}
+show(0);
+v.addEventListener('timeupdate',function(){show(clipAt(v.currentTime))});
+function tick(){if(!v.paused)show(clipAt(v.currentTime));requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+
+document.getElementById('enter').addEventListener('click',function(){
+  document.body.classList.add('in');
+  v.muted=false;v.currentTime=0;v.play();
+});
+var play=document.getElementById('play'),mute=document.getElementById('mute');
+play.addEventListener('click',function(){if(v.paused){v.play();play.textContent='השהיה'}else{v.pause();play.textContent='המשך'}});
+mute.addEventListener('click',function(){v.muted=!v.muted;mute.textContent=v.muted?'סאונד':'השתקה'});
+</script>
+</body>
+</html>
